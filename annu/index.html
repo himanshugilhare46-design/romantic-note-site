@@ -1,70 +1,637 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#100d20"><meta name="description" content="A little universe made just for Annu.">
-<title>For Annu ✦ A Little Universe</title>
-<style>
-:root{--night:#100d20;--plum:#26152f;--pink:#ff9fca;--gold:#ffe0a8;--white:#fff8fb;--muted:#d9c8df}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#44234e 0%,#1b142d 42%,var(--night) 100%);color:var(--white);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
-button{font:inherit}.stars,.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 9px 2px #fff8;animation:twinkle var(--d) ease-in-out infinite alternate;opacity:.35}@keyframes twinkle{to{opacity:1;transform:scale(1.8)}}.shoot{position:absolute;width:100px;height:1px;background:linear-gradient(90deg,#fff0,#fff,#fff0);transform:rotate(-35deg);animation:shoot 5s linear infinite;opacity:0}@keyframes shoot{0%{transform:translate(0,0) rotate(-35deg);opacity:0}8%{opacity:1}30%,100%{transform:translate(-280px,180px) rotate(-35deg);opacity:0}}
-main{position:relative;z-index:1}.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:70px 22px 50px;position:relative}.moon{position:absolute;top:10%;right:13%;width:76px;height:76px;border-radius:50%;background:#ffe9c4;box-shadow:0 0 35px 12px #ffe9c455,0 0 110px 35px #eeb7e522;animation:moon 5s ease-in-out infinite alternate}@keyframes moon{to{transform:translateY(10px);box-shadow:0 0 48px 18px #ffe9c566,0 0 130px 45px #eeb7e533}}
-.hero-inner{max-width:760px;animation:rise 1.5s ease both}@keyframes rise{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}.eyebrow{font:11px Arial,sans-serif;letter-spacing:5px;text-transform:uppercase;color:var(--gold)}h1{font-size:clamp(58px,13vw,118px);font-weight:400;line-height:.95;margin:25px 0 20px;letter-spacing:-5px;text-shadow:0 0 40px #ff9fca44}h1 span{display:block;font-style:italic;color:var(--pink);font-size:.72em;letter-spacing:-2px}.sub{font-size:clamp(16px,2.5vw,20px);color:var(--muted);line-height:1.8;max-width:550px;margin:0 auto 34px}.btn{border:1px solid #ffb4d877;color:var(--white);background:linear-gradient(135deg,#b34f83aa,#57346aaa);border-radius:999px;padding:14px 25px;cursor:pointer;box-shadow:0 8px 30px #ff75b522;transition:.3s}.btn:hover{transform:translateY(-3px);box-shadow:0 12px 40px #ff75b544}.scroll{position:absolute;bottom:28px;color:#d9c8df99;font:10px Arial;letter-spacing:3px}
-section.content{max-width:900px;margin:auto;padding:95px 22px;text-align:center}.kicker{font:10px Arial;letter-spacing:4px;color:var(--gold);text-transform:uppercase}.content h2{font-size:clamp(34px,7vw,58px);font-weight:400;margin:16px 0 22px}.content h2 em{color:var(--pink)}.intro{max-width:650px;margin:auto;color:var(--muted);font-size:18px;line-height:1.9}
-.letter-wrap{margin:45px auto 0;max-width:680px;perspective:1000px}.letter{padding:clamp(25px,6vw,55px);background:linear-gradient(145deg,#fff8f0,#f4dce8);color:#39263b;border-radius:4px;box-shadow:0 25px 80px #0007;position:relative;transform:rotate(-1deg);text-align:left}.letter:before{content:"";position:absolute;inset:12px;border:1px solid #c88da766;pointer-events:none}.letter .salute{font-size:27px;color:#9b4e77;font-style:italic}.letter p{font-size:17px;line-height:1.85}.signature{font-style:italic;color:#9b4e77;text-align:right;margin-top:30px!important}
-.reasons{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:40px}.reason{min-height:175px;padding:25px 18px;border:1px solid #f7b8d52a;background:linear-gradient(145deg,#ffffff0c,#ffb5d509);border-radius:18px;display:grid;align-content:center;gap:12px;transition:.4s}.reason:hover{transform:translateY(-7px);border-color:#ffb4d877;background:#ffffff12}.reason b{font-size:23px;color:var(--pink);font-weight:400}.reason span{font:13px Arial;line-height:1.6;color:var(--muted)}
-.promise{margin:40px auto 0;max-width:660px;padding:34px 26px;border-top:1px solid #ffb4d844;border-bottom:1px solid #ffb4d844;color:var(--muted);font-size:19px;line-height:1.9;font-style:italic}
-.final{min-height:75vh;display:grid;place-items:center;padding:80px 22px;text-align:center;background:radial-gradient(ellipse at center,#48203e88,transparent 65%)}.final h2{font-size:clamp(40px,9vw,76px);line-height:1.1}.final h2 span{color:var(--pink);font-style:italic}.final p{color:var(--muted);font-size:17px;line-height:1.8}.heart{font-size:32px;display:inline-block;animation:beat 1.5s ease-in-out infinite}@keyframes beat{50%{transform:scale(1.25)}}footer{text-align:center;padding:30px;color:#c9b4ce88;font:11px Arial;letter-spacing:2px}
-.floating{position:fixed;bottom:-30px;z-index:5;pointer-events:none;animation:float 7s linear forwards;text-shadow:0 0 12px #ff9fca}@keyframes float{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
-@media(max-width:650px){.moon{width:48px;height:48px;right:9%;top:9%}.reasons{grid-template-columns:1fr}.reason{min-height:125px}.hero{min-height:94svh}h1{letter-spacing:-3px}.letter{transform:none}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
-.music-dock{display:none;position:fixed;right:18px;bottom:18px;width:min(350px,calc(100vw - 36px));z-index:8;padding:12px;border:1px solid #ffb4d855;border-radius:18px;background:#171025ee;backdrop-filter:blur(14px);box-shadow:0 12px 40px #0008}.music-label{font:10px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin:0 0 8px 4px}.music-dock iframe{display:block;width:100%;height:152px;border:0;border-radius:12px}.music-note{font:11px Arial,sans-serif;color:#d9c8dfaa;margin:7px 4px 0;line-height:1.4}@media(max-width:650px){.music-dock{right:10px;bottom:10px;width:min(330px,calc(100vw - 20px))}}
-/* Compact Spotify player */
-.music-dock{width:min(280px,calc(100vw - 36px));padding:9px}
-.music-dock iframe{height:152px}
-.music-note{display:none}
-@media(max-width:650px){.music-dock{width:min(270px,calc(100vw - 20px));right:10px;bottom:10px}}
-.hero-actions{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
-.btn-secondary{background:#ffffff12;border:1px solid #f7c6df88;color:#ffe8f3;box-shadow:0 8px 28px #0003}
-.btn-secondary:hover{background:#ffffff20;transform:translateY(-2px)}
-.proposal{display:none;margin:28px auto 0;max-width:560px;animation:proposalReveal 1s cubic-bezier(.2,.8,.2,1) both}
-.proposal.show{display:block}
-@keyframes proposalReveal{from{opacity:0;transform:translateY(34px) scale(.96);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
-.ring-stage{height:142px;display:grid;place-items:center;position:relative;margin-bottom:12px}
-.ring-glow{position:absolute;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,#ffc8e855 0%,#e9a9d322 48%,transparent 72%);animation:ringPulse 2.8s ease-in-out infinite}
-.ring{width:76px;height:76px;border:7px solid #f4d7a0;border-radius:50%;position:relative;transform:rotate(-28deg);box-shadow:0 0 12px #ffe6b4,0 0 30px #f5b7d988,inset 0 0 9px #fff7;animation:ringFloat 3s ease-in-out infinite}
-.ring:before,.ring:after{content:"";position:absolute;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,#c58b4e,#fff0bd,#d49b59);border-radius:8px}
-.ring:before{width:13px;height:31px;top:-31px}
-.ring:after{width:23px;height:7px;top:-35px}
-.diamond{position:absolute;left:50%;top:-47px;transform:translateX(-50%) rotate(45deg);width:18px;height:18px;background:linear-gradient(135deg,#fff 0%,#ffe6f5 42%,#dca9d7 100%);border:1px solid #fff;box-shadow:0 0 16px #fff,0 0 28px #ffb5df;border-radius:3px}
-@keyframes ringFloat{0%,100%{transform:translateY(0) rotate(-28deg)}50%{transform:translateY(-9px) rotate(-20deg)}}
-@keyframes ringPulse{0%,100%{transform:scale(.88);opacity:.6}50%{transform:scale(1.12);opacity:1}}
-.proposal-letter{position:relative;margin:auto;padding:28px 26px 24px;max-width:520px;border:1px solid #f6c9ddaa;border-radius:5px 5px 18px 18px;background:linear-gradient(145deg,#fffaf7,#f9e9ee);color:#51384a;box-shadow:0 18px 55px #0006;text-align:center;transform-origin:top center;animation:letterUnfold 1.2s .25s cubic-bezier(.2,.8,.2,1) both}
-.proposal-letter:before{content:"";position:absolute;inset:8px;border:1px solid #d9b8c4;border-radius:3px 3px 13px 13px;pointer-events:none}
-@keyframes letterUnfold{from{opacity:0;transform:perspective(700px) rotateX(-18deg) translateY(18px)}to{opacity:1;transform:perspective(700px) rotateX(0) translateY(0)}}
-.proposal-kicker{font:10px Arial,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:#a56b88}
-.proposal-letter h3{font:italic clamp(27px,5vw,38px) Georgia,serif;color:#9a5878;margin:13px 0}
-.proposal-letter p{font:15px/1.7 Georgia,serif;margin:0 auto;max-width:390px}
-.proposal-sign{font:italic 17px Georgia,serif;color:#9a5878;margin-top:17px}
-@media(max-width:650px){.proposal-letter{padding:24px 18px}.ring-stage{height:125px}}
-</style></head>
-<body>
-<div class="stars" id="stars" aria-hidden="true"></div><div class="hearts" id="hearts" aria-hidden="true"></div>
-<main>
-<aside class="music-dock" aria-label="Romantic music player"><div class="music-label">A little song for you · ♡</div><iframe title="Slowed and Reverb English Love Songs on Spotify" src="https://open.spotify.com/embed/playlist/5mu8Az12kwWkPZKAxAUjnK?utm_source=generator&theme=0" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe><p class="music-note">A dreamy mix of English love songs, slowed + reverb. Pick any track and press play. Music starts only when you press play.</p></aside>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A little note written with courage.">
+<meta name="theme-color" content="#f7d9dd">
 
-<header class="hero"><div class="moon"></div><div class="hero-inner"><div class="eyebrow">a tiny universe, made for one person</div><h1>Hey, <span>Annu.</span></h1><p class="sub">Chaand thoda zyada khoobsurat lag raha hai… shayad kyunki mujhe tumhari yaad aa rahi hai. ✨</p><div class="hero-actions"><button class="btn" id="begin">Come a little closer ♡</button><button class="btn btn-secondary" id="spotifyOpen" type="button">Play our song ♫</button></div></div><div class="scroll">SCROLL SLOWLY · THERE'S NO RUSH</div></header>
-<section class="content" id="story"><div class="kicker">just a little reminder</div><h2>In a world full of noise,<br><em>you feel like my quiet.</em></h2><p class="intro">Kabhi kabhi kisi ek insaan ki presence hi din ko better bana deti hai. Tum mere liye wahi ho, baby. No big speech, no dramatic filmy dialogue… bas ek simple si baat jo dil se kehni thi.</p>
-<div class="letter-wrap"><article class="letter"><div class="salute">Dear Annu,</div><p>Pata hai, main shayad har baar perfect words nahi dhoondh paata. Lekin tumhare liye kuch likhne ka mann ho, toh dil ko zyada sochna nahi padta.</p><p>Tumhari smile, tumhara way of being, aur woh chhoti-chhoti baatein… they make ordinary moments feel a little special. Tumhe change karne ki zarurat nahi, tum jaisi ho waise hi achhi lagti ho.</p><p>Tumhara chhoti-chhoti baaton pe rooth jaana, aur meri narazgi mein mujhe manane ke bajaye dhamkiyan dena… tumhare ye nakhre bhi na! 😂 Jealous hoti ho toh tumhara “Jao na, usi ke paas” aur “Hamara relation zyada din nahi chalne wala” kehna — drama bhi full, aur cuteness bhi full. Kabhi ekdum chhoti si innocent bachchi lagti ho, toh kabhi itni beautiful aur hot ki nazrein hatana mushkil ho jaata hai. Aur tumhara woh naughty side… uff! Kabhi-kabhi toh lagta hai tum mujhe hi kha jaogi. 🙈🔥 Tumhari cuteness, jealousy, shararat aur ye saare rang — sab milkar tumhe meri favourite trouble bana dete hain. ❤️</p><p>Bas chahta hoon ki tum kabhi ye na bhoolo: tum important ho, tum appreciated ho, aur tumhari khushi mere liye matter karti hai.</p><p>Aur haan, jab life thodi messy ho, toh yaad rakhna — tumhe sab kuch akele handle karne ki zarurat nahi. Main tumhare saath hoon. ❤️</p><p class="signature">Always a little more yours,<br>Himanshu ♡</p></article></div></section>
-<section class="content"><div class="kicker">little things, big feelings</div><h2>Three things I <em>adore</em></h2><p class="intro">Not a checklist. Just a few little things that make you, you.</p><div class="reasons"><div class="reason"><b>01 · Your smile</b><span>Woh wali smile jo bina warning ke mera mood theek kar deti hai.</span></div><div class="reason"><b>02 · Your heart</b><span>Tumhari warmth aur care — the kind of thing you feel, not explain.</span></div><div class="reason"><b>03 · Just you</b><span>Koi special reason nahi chahiye. Tumhara tum hona hi kaafi hai.</span></div></div></section>
-<section class="content"><div class="kicker">one small promise</div><h2>No perfect days.<br><em>Just real ones.</em></h2><div class="promise">Main har din ko perfect banane ka promise nahi kar sakta. Par itna zaroor — sununga, samjhunga, tumhari respect karunga, aur chhoti khushiyon ko kabhi chhota nahi samjhunga.</div></section>
-<section class="final"><div><div class="heart">♡</div><h2>You're my favourite<br><span>kind of magic, Annu.</span></h2><p>And if you ever need a reminder,<br>come back to this little universe.</p><button class="btn" id="again">A special surprise for you ♡</button><p id="surprise" aria-live="polite"></p><div class="proposal" id="proposal" aria-live="polite"><div class="ring-stage" aria-hidden="true"><div class="ring-glow"></div><div class="ring"><div class="diamond"></div></div></div><article class="proposal-letter"><div class="proposal-kicker">one little question, from my heart</div><h3>Will you be my forever?</h3><p>Through the ordinary days, the silly fights, the laughter and every little adventure — I want to keep choosing you.</p><div class="proposal-sign">Always, Himanshu ♡</div></article></div></div></section>
-</main><footer>MADE WITH LOVE · JUST FOR ANNU ✦</footer>
+<title>A Little Note ♡</title>
+
+<style>
+:root {
+  --paper: #fffaf6;
+  --paper-alt: #fdeef0;
+  --blush: #f7d9dd;
+  --blush-deep: #eab8c0;
+  --rose: #b85f72;
+  --rose-deep: #8f3f52;
+  --ink: #43302f;
+  --ink-soft: #6b5354;
+  --shadow: rgba(143, 63, 82, 0.22);
+  --radius: 20px;
+  --ease: cubic-bezier(0.22, 0.8, 0.28, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: "Segoe UI", system-ui, -apple-system,
+    "Helvetica Neue", Arial, sans-serif;
+  font-size: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
+  line-height: 1.75;
+  color: var(--ink);
+  background:
+    radial-gradient(1100px 620px at 8% -12%, #fff2f4 0%, transparent 62%),
+    radial-gradient(900px 520px at 102% -6%, #fdf1e6 0%, transparent 58%),
+    linear-gradient(165deg, var(--paper) 0%, var(--paper-alt) 58%, #f8e2e7 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+.skip-link {
+  position: absolute;
+  left: 50%;
+  top: -5rem;
+  transform: translateX(-50%);
+  z-index: 60;
+  padding: 0.6rem 1.1rem;
+  background: var(--rose-deep);
+  color: white;
+  text-decoration: none;
+  border-radius: 0 0 12px 12px;
+}
+
+.skip-link:focus { top: 0; }
+
+a {
+  color: var(--rose-deep);
+  text-underline-offset: 3px;
+}
+
+a:hover { color: var(--rose); }
+
+:focus-visible {
+  outline: 3px solid var(--rose-deep);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Floating sparkles */
+
+.sparkles {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.sparkle {
+  position: absolute;
+  bottom: -10vh;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, #fff 0%, var(--blush-deep) 70%);
+  box-shadow: 0 0 10px rgba(233,183,191,0.9);
+  opacity: 0;
+  animation: float-up 18s linear infinite;
+  will-change: transform, opacity;
+}
+
+.sparkle:nth-child(1) { left:5%; width:7px; height:7px; animation-duration:17s; }
+.sparkle:nth-child(2) { left:15%; width:11px; height:11px; animation-duration:21s; animation-delay:2.5s; }
+.sparkle:nth-child(3) { left:26%; width:6px; height:6px; animation-duration:15s; animation-delay:5s; }
+.sparkle:nth-child(4) { left:37%; width:9px; height:9px; animation-duration:19s; animation-delay:1.2s; }
+.sparkle:nth-child(5) { left:48%; width:12px; height:12px; animation-duration:23s; animation-delay:7s; }
+.sparkle:nth-child(6) { left:58%; width:7px; height:7px; animation-duration:16s; animation-delay:3.4s; }
+.sparkle:nth-child(7) { left:68%; width:10px; height:10px; animation-duration:20s; animation-delay:9s; }
+.sparkle:nth-child(8) { left:78%; width:6px; height:6px; animation-duration:14s; animation-delay:6.2s; }
+.sparkle:nth-child(9) { left:87%; width:9px; height:9px; animation-duration:22s; animation-delay:4.1s; }
+.sparkle:nth-child(10) { left:94%; width:8px; height:8px; animation-duration:18s; animation-delay:11s; }
+.sparkle:nth-child(11) { left:31%; width:5px; height:5px; animation-duration:24s; animation-delay:13s; }
+.sparkle:nth-child(12) { left:72%; width:5px; height:5px; animation-duration:25s; animation-delay:15s; }
+
+@keyframes float-up {
+  0% { transform:translate3d(0,0,0) scale(.5); opacity:0; }
+  8% { opacity:.85; }
+  50% { transform:translate3d(22px,-58vh,0) scale(1); }
+  85% { opacity:.45; }
+  100% { transform:translate3d(-18px,-118vh,0) scale(.6); opacity:0; }
+}
+
+/* Layout */
+
+.page {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: clamp(1.25rem,4vw,3rem) clamp(1rem,4vw,2rem) 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.5rem,4vw,2.5rem);
+}
+
+.masthead { text-align:center; }
+
+.eyebrow {
+  margin: 0 0 .5rem;
+  font-size: .8rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--rose);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.85rem,1.2rem + 3.2vw,3rem);
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.lede {
+  margin: .9rem auto 0;
+  max-width: 34rem;
+  color: var(--ink-soft);
+}
+
+/* Envelope */
+
+.envelope-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.envelope {
+  position: relative;
+  width: min(26rem,88vw);
+  aspect-ratio: 3 / 2;
+  perspective: 1400px;
+  filter: drop-shadow(0 20px 34px var(--shadow));
+}
+
+.envelope__flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 58%;
+  background: linear-gradient(180deg,#fff 0%,var(--blush-deep) 100%);
+  clip-path: polygon(0 0,50% 100%,100% 0);
+  transform-origin: top center;
+  transform: rotateX(0deg);
+  transition: transform 1.1s var(--ease);
+  z-index: 4;
+}
+
+.is-open .envelope__flap {
+  transform: rotateX(178deg);
+}
+
+.envelope__body {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  background: linear-gradient(160deg,#fff 0%,var(--blush) 100%);
+  overflow: hidden;
+  z-index: 3;
+}
+
+.envelope__body::before,
+.envelope__body::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 52%;
+  height: 82%;
+  background: linear-gradient(150deg,#fdf3f5 0%,#f2ccd4 100%);
+}
+
+.envelope__body::before {
+  left: 0;
+  clip-path: polygon(0 0,100% 100%,0 100%);
+}
+
+.envelope__body::after {
+  right: 0;
+  clip-path: polygon(100% 0,0 100%,100% 100%);
+}
+
+.envelope__seal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+  color: white;
+  background: radial-gradient(circle at 32% 28%,#f0a3b0 0%,var(--rose-deep) 85%);
+  box-shadow: 0 6px 16px var(--shadow);
+  z-index: 5;
+  transition: opacity .4s var(--ease),transform .5s var(--ease);
+}
+
+.is-open .envelope__seal {
+  opacity: 0;
+  transform: translate(-50%,-50%) scale(.5);
+}
+
+.envelope__hint {
+  margin: 0;
+  font-size: .95rem;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+/* Button */
+
+.btn {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  padding: .85rem 1.6rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg,var(--rose) 0%,var(--rose-deep) 100%);
+  color: white;
+  box-shadow: 0 12px 24px var(--shadow);
+  transition: transform .25s var(--ease),box-shadow .25s var(--ease),filter .25s var(--ease);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+}
+
+.btn:active { transform: translateY(0); }
+
+/* Note */
+
+.note {
+  position: relative;
+  background: linear-gradient(180deg,#fffdfb 0%,#fff6f3 100%);
+  border: 1px solid rgba(184,95,114,.18);
+  border-radius: var(--radius);
+  box-shadow: 0 22px 48px var(--shadow);
+  padding: clamp(1.25rem,4.5vw,2.5rem);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(28px) scale(.98);
+  transition:
+    opacity .7s var(--ease) .5s,
+    transform .7s var(--ease) .5s,
+    visibility 0s linear 1.2s;
+}
+
+.is-open .note {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity .9s var(--ease) .7s,
+    transform .9s var(--ease) .7s,
+    visibility 0s linear 0s;
+}
+
+.note::before {
+  content: "";
+  position: absolute;
+  inset: .6rem;
+  border: 1px dashed rgba(184,95,114,.28);
+  border-radius: calc(var(--radius) - 6px);
+  pointer-events: none;
+}
+
+.note h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.2rem,1rem + 1vw,1.6rem);
+  color: var(--rose-deep);
+}
+
+.note p { margin: 0 0 1.05rem; }
+
+.signoff {
+  margin-top: 1.6rem;
+  text-align: right;
+  font-style: italic;
+  color: var(--rose-deep);
+}
+
+.ps {
+  margin-top: 1.4rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid rgba(184,95,114,.2);
+  font-size: .97em;
+  color: var(--ink-soft);
+}
+
+/* Contact */
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .9rem;
+  justify-content: center;
+  margin-top: 1.6rem;
+}
+
+.contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 44px;
+  padding: .7rem 1.3rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid rgba(184,95,114,.25);
+  color: var(--rose-deep);
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 10px 20px rgba(143,63,82,.12);
+  transition: transform .25s var(--ease),background .25s var(--ease),color .25s var(--ease);
+}
+
+.contact a:hover {
+  background: var(--blush);
+  color: var(--rose-deep);
+  transform: translateY(-2px);
+}
+
+.foot {
+  margin-top: auto;
+  text-align: center;
+  font-size: .85rem;
+  color: var(--ink-soft);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Small screens */
+
+@media (max-width:30rem) {
+  .envelope { aspect-ratio:4 / 3; }
+  .note { border-radius:14px; }
+  .contact a { width:100%; justify-content:center; }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+    transition-delay:0s !important;
+    scroll-behavior:auto !important;
+  }
+  .sparkle { opacity:.45; bottom:auto; top:12%; }
+  .sparkle:nth-child(even) { top:72%; }
+}
+
+/* Print */
+
+@media print {
+  .sparkles,.envelope-stage,.skip-link { display:none; }
+  body { background:#fff; }
+  .note { opacity:1; visibility:visible; transform:none; box-shadow:none; }
+}
+</style>
+</head>
+
+<body>
+
+<a class="skip-link" href="#note">Skip to the note</a>
+
+<div class="sparkles" aria-hidden="true">
+  <span class="sparkle"></span>
+  <span class="sparkle"></span>
+  <span class="sparkle"></span>
+  <span class="sparkle"></span>
+  <span class="sparkle"></span>
+  <span class="sparkle"></span>
+  <span class="sparkle"></span>
+  <span class="sparkle"></span>
+  <span class="sparkle"></span>
+  <span class="sparkle"></span>
+  <span class="sparkle"></span>
+  <span class="sparkle"></span>
+</div>
+
+<main class="page">
+
+<header class="masthead">
+  <p class="eyebrow">Old school, on purpose</p>
+  <h1>A Little Note ♡</h1>
+  <p class="lede">
+    A handwritten note and a chocolate, delivered the slow way. Open it whenever
+    you feel like it - there is no rush and no pressure.
+  </p>
+</header>
+
+<section class="envelope-stage" aria-label="Envelope">
+
+  <div class="envelope" id="envelope">
+    <div class="envelope__body"></div>
+    <div class="envelope__flap" aria-hidden="true"></div>
+    <div class="envelope__seal" aria-hidden="true">&#9825;</div>
+  </div>
+
+  <p class="envelope__hint" id="envelope-hint">
+    The envelope is closed. Open it when you are ready.
+  </p>
+
+  <!-- Single button opens letter AND starts song -->
+  <button
+    type="button"
+    class="btn"
+    id="envelope-toggle"
+    aria-expanded="false"
+    aria-controls="note">
+    Come a Little Closer ♡
+  </button>
+
+</section>
+
+<section class="note" id="note" tabindex="-1" aria-labelledby="note-title">
+
+<h2 id="note-title">A Little Introduction</h2>
+
+<div class="letter">
+
+<p>Hey, It's Himanshu!</p>
+<p>How are you?</p>
+
+<p>Okay, so I've been thinking about how to start this, and honestly, I'm probably better at writing this letter than making the first move in person. So, here we go!</p>
+
+<p>A little introduction first. I'm Himanshu, 22. I used to be a student of this very hostel and stayed here until my second year. Currently, I'm working, earning a little, spending a little, and pretending I've got life figured out.</p>
+
+<p>Now, let's get to the reason you're reading this!</p>
+
+<p>Remember the hostel function? The one where the Panthi dance was happening?</p>
+
+<p>Well, that's where I first noticed you. And honestly, you looked really cute that day.</p>
+
+<p>I don't know what to call it—attraction, curiosity, or maybe my eyes just decided to have a favourite person that evening.</p>
+
+<p>Because after that first glimpse, I somehow kept looking around for you throughout the function. Don't worry, I'm not claiming to be a detective… just a slightly curious guy!</p>
+
+<p>We haven't met or spoken before, but that little moment made me curious to know you better. And I thought, why not take a small chance instead of wondering "what if?"</p>
+
+<p>Here's where things get a little filmy!</p>
+
+<p>I don't have your number, and I don't know anyone from your hostel who could help me connect with you.</p>
+
+<p>So, after considering all the highly advanced communication technologies available in 2026, I chose… a handwritten letter.</p>
+
+<p>A little chocolate, a little courage, and hopefully a little smile on your face!</p>
+
+<p>So, if you're even a tiny bit curious about me too, here's where you can find me:</p>
+
+<p>Call / WhatsApp:
+<a href="https://wa.me/919302555914" target="_blank" rel="noopener noreferrer">9302555914</a>
+</p>
+
+<p>Instagram:
+<a href="https://www.instagram.com/h1m.vanta?knvt=M3A2cGdlbzg0aWFm" target="_blank" rel="noopener noreferrer">@h1m.vanta</a>
+</p>
+
+<p>And I've got a small proposal (don't worry, no paperwork involved).</p>
+
+<p>How about a Sunday outing? Maybe some good food, random conversations, a few laughs, and a chance to know each other better.</p>
+
+<p>Nothing fancy, no expectations. Just two people spending a little time together. I'd genuinely love that!</p>
+
+<p>And finally…</p>
+
+<p>I know this letter might be a little unexpected, but sometimes the nicest things begin with a little courage and a slightly crazy idea.</p>
+
+<p>No pressure, no awkwardness. If you'd like to talk, I'd be happy to hear from you.</p>
+
+<p class="signoff">
+With a little courage,<br>
+Himanshu
+</p>
+
+<p class="ps">
+P.S. If your answer is NO, you can throw this letter away. No hard feelings, promise!
+</p>
+
+<p class="ps">
+But please, spare the chocolate. It has done absolutely nothing wrong.
+</p>
+
+<p class="ps">
+P.P.S. And if you're still confused, let the chocolate get a YES first. Maybe it'll convince you better than I can!
+</p>
+
+</div>
+
+<div class="contact">
+
+<a href="https://www.instagram.com/h1m.vanta?knvt=M3A2cGdlbzg0aWFm"
+target="_blank" rel="noopener noreferrer">
+Instagram
+<span class="visually-hidden">(opens in a new tab)</span>
+</a>
+
+<a href="https://wa.me/919302555914"
+target="_blank" rel="noopener noreferrer">
+WhatsApp
+<span class="visually-hidden">(opens in a new tab)</span>
+</a>
+
+</div>
+
+</section>
+
+<footer class="foot">
+<p>Made with a little courage. Motion is reduced automatically if your device prefers it.</p>
+</footer>
+
+</main>
+
+<!-- Song file must be in the same folder as index.html -->
+<audio id="our-song" preload="auto">
+  <source src="yung_kai_-_blue__official_music_video_(128k).mp3" type="audio/mpeg">
+</audio>
+
 <script>
-(()=>{const stars=document.getElementById('stars');for(let i=0;i<95;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.setProperty('--d',(2+Math.random()*4)+'s');s.style.animationDelay=(-Math.random()*5)+'s';stars.appendChild(s)}for(let i=0;i<3;i++){const s=document.createElement('i');s.className='shoot';s.style.top=(10+i*23)+'%';s.style.left=(80+i*8)+'%';s.style.animationDelay=(i*2)+'s';stars.appendChild(s)}
-const burst=()=>{const h=document.createElement('span');h.className='floating';h.textContent=['♡','✦','♥','✧'][Math.floor(Math.random()*4)];h.style.left=Math.random()*100+'%';h.style.fontSize=(14+Math.random()*22)+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),7200)};
-document.getElementById('begin').addEventListener('click',()=>{document.getElementById('story').scrollIntoView({behavior:'smooth'});for(let i=0;i<18;i++)setTimeout(burst,i*90)});
-document.getElementById('spotifyOpen').addEventListener('click',()=>{window.open('https://open.spotify.com/playlist/5mu8Az12kwWkPZKAxAUjnK','_blank','noopener')});
-document.getElementById('again').addEventListener('click',()=>{const music=document.querySelector('.music-dock');music.style.display='block';document.getElementById('surprise').textContent='Surprise! Tumhare liye ek chhota sa romantic song. Play dabao aur enjoy karo. ❤️';document.getElementById('proposal').classList.add('show');document.getElementById('proposal').scrollIntoView({behavior:'smooth',block:'center'});for(let i=0;i<45;i++)setTimeout(burst,i*75)});
-})();
-</script></body></html>
+(function () {
+
+  var toggle = document.getElementById('envelope-toggle');
+  var envelope = document.getElementById('envelope');
+  var hint = document.getElementById('envelope-hint');
+  var note = document.getElementById('note');
+  var song = document.getElementById('our-song');
+
+  if (!toggle || !envelope || !hint || !note || !song) return;
+
+  function setOpen(isOpen) {
+
+    document.body.classList.toggle('is-open', isOpen);
+    envelope.classList.toggle('is-open', isOpen);
+
+    toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+
+    toggle.textContent = isOpen
+      ? 'Close the envelope'
+      : 'Come a Little Closer ♡';
+
+    hint.textContent = isOpen
+      ? 'The note is open. Take your time reading it.'
+      : 'The envelope is closed. Open it when you are ready.';
+
+    note.setAttribute('tabindex', isOpen ? '0' : '-1');
+  }
+
+  toggle.addEventListener('click', function () {
+
+    var isOpen = toggle.getAttribute('aria-expanded') !== 'true';
+
+    setOpen(isOpen);
+
+    if (isOpen) {
+
+      // Play song immediately on the same user tap
+      song.play().catch(function (error) {
+        console.log('Audio could not start:', error);
+      });
+
+      // Bring the revealed letter into view
+      setTimeout(function () {
+        note.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }, 850);
+
+    } else {
+
+      // Pause music when envelope is closed
+      song.pause();
+
+    }
+
+  });
+
+}());
+</script>
+
+</body>
+</html>

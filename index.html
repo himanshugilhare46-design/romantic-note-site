@@ -1,502 +1,637 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A small, respectful note written with a little courage - soft blush paper, an envelope that opens, floating sparkles and a note you can reveal whenever you are ready.">
-  <meta name="theme-color" content="#f7d9dd">
-  <title>A Little Note ♡</title>
-  <style>
-    :root {
-      --paper: #fffaf6;
-      --paper-alt: #fdeef0;
-      --blush: #f7d9dd;
-      --blush-deep: #eab8c0;
-      --rose: #b85f72;
-      --rose-deep: #8f3f52;
-      --ink: #43302f;
-      --ink-soft: #6b5354;
-      --shadow: rgba(143, 63, 82, 0.22);
-      --radius: 20px;
-      --ease: cubic-bezier(0.22, 0.8, 0.28, 1);
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A little note written with courage.">
+<meta name="theme-color" content="#f7d9dd">
 
-    *, *::before, *::after { box-sizing: border-box; }
+<title>A Little Note ♡</title>
 
-    html { -webkit-text-size-adjust: 100%; }
+<style>
+:root {
+  --paper: #fffaf6;
+  --paper-alt: #fdeef0;
+  --blush: #f7d9dd;
+  --blush-deep: #eab8c0;
+  --rose: #b85f72;
+  --rose-deep: #8f3f52;
+  --ink: #43302f;
+  --ink-soft: #6b5354;
+  --shadow: rgba(143, 63, 82, 0.22);
+  --radius: 20px;
+  --ease: cubic-bezier(0.22, 0.8, 0.28, 1);
+}
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
-      font-size: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
-      line-height: 1.75;
-      color: var(--ink);
-      background:
-        radial-gradient(1100px 620px at 8% -12%, #fff2f4 0%, rgba(255, 242, 244, 0) 62%),
-        radial-gradient(900px 520px at 102% -6%, #fdf1e6 0%, rgba(253, 241, 230, 0) 58%),
-        linear-gradient(165deg, var(--paper) 0%, var(--paper-alt) 58%, #f8e2e7 100%);
-      background-attachment: fixed;
-      overflow-x: hidden;
-    }
+*, *::before, *::after { box-sizing: border-box; }
 
-    .skip-link {
-      position: absolute;
-      left: 50%;
-      top: -5rem;
-      transform: translateX(-50%);
-      z-index: 60;
-      padding: 0.6rem 1.1rem;
-      background: var(--rose-deep);
-      color: #fff;
-      text-decoration: none;
-      border-radius: 0 0 12px 12px;
-      transition: top 0.25s var(--ease);
-    }
+html { -webkit-text-size-adjust: 100%; }
 
-    .skip-link:focus { top: 0; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: "Segoe UI", system-ui, -apple-system,
+    "Helvetica Neue", Arial, sans-serif;
+  font-size: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
+  line-height: 1.75;
+  color: var(--ink);
+  background:
+    radial-gradient(1100px 620px at 8% -12%, #fff2f4 0%, transparent 62%),
+    radial-gradient(900px 520px at 102% -6%, #fdf1e6 0%, transparent 58%),
+    linear-gradient(165deg, var(--paper) 0%, var(--paper-alt) 58%, #f8e2e7 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
 
-    a { color: var(--rose-deep); text-underline-offset: 3px; }
-    a:hover { color: var(--rose); }
+.skip-link {
+  position: absolute;
+  left: 50%;
+  top: -5rem;
+  transform: translateX(-50%);
+  z-index: 60;
+  padding: 0.6rem 1.1rem;
+  background: var(--rose-deep);
+  color: white;
+  text-decoration: none;
+  border-radius: 0 0 12px 12px;
+}
 
-    :focus-visible {
-      outline: 3px solid var(--rose-deep);
-      outline-offset: 3px;
-      border-radius: 6px;
-    }
+.skip-link:focus { top: 0; }
 
-    /* ---------- floating sparkles ---------- */
-    .sparkles {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
+a {
+  color: var(--rose-deep);
+  text-underline-offset: 3px;
+}
 
-    .sparkle {
-      position: absolute;
-      bottom: -10vh;
-      border-radius: 50%;
-      background: radial-gradient(circle at 32% 30%, #ffffff 0%, var(--blush-deep) 70%);
-      box-shadow: 0 0 10px rgba(233, 183, 191, 0.9);
-      opacity: 0;
-      animation: float-up 18s linear infinite;
-      will-change: transform, opacity;
-    }
+a:hover { color: var(--rose); }
 
-    .sparkle:nth-child(1) { left: 5%;  width: 7px;  height: 7px;  animation-duration: 17s; animation-delay: 0s; }
-    .sparkle:nth-child(2) { left: 15%; width: 11px; height: 11px; animation-duration: 21s; animation-delay: 2.5s; }
-    .sparkle:nth-child(3) { left: 26%; width: 6px;  height: 6px;  animation-duration: 15s; animation-delay: 5s; }
-    .sparkle:nth-child(4) { left: 37%; width: 9px;  height: 9px;  animation-duration: 19s; animation-delay: 1.2s; }
-    .sparkle:nth-child(5) { left: 48%; width: 12px; height: 12px; animation-duration: 23s; animation-delay: 7s; }
-    .sparkle:nth-child(6) { left: 58%; width: 7px;  height: 7px;  animation-duration: 16s; animation-delay: 3.4s; }
-    .sparkle:nth-child(7) { left: 68%; width: 10px; height: 10px; animation-duration: 20s; animation-delay: 9s; }
-    .sparkle:nth-child(8) { left: 78%; width: 6px;  height: 6px;  animation-duration: 14s; animation-delay: 6.2s; }
-    .sparkle:nth-child(9) { left: 87%; width: 9px;  height: 9px;  animation-duration: 22s; animation-delay: 4.1s; }
-    .sparkle:nth-child(10) { left: 94%; width: 8px; height: 8px;  animation-duration: 18s; animation-delay: 11s; }
-    .sparkle:nth-child(11) { left: 31%; width: 5px; height: 5px;  animation-duration: 24s; animation-delay: 13s; }
-    .sparkle:nth-child(12) { left: 72%; width: 5px; height: 5px;  animation-duration: 25s; animation-delay: 15s; }
+:focus-visible {
+  outline: 3px solid var(--rose-deep);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
 
-    @keyframes float-up {
-      0%   { transform: translate3d(0, 0, 0) scale(0.5); opacity: 0; }
-      8%   { opacity: 0.85; }
-      50%  { transform: translate3d(22px, -58vh, 0) scale(1); }
-      85%  { opacity: 0.45; }
-      100% { transform: translate3d(-18px, -118vh, 0) scale(0.6); opacity: 0; }
-    }
+/* Floating sparkles */
 
-    /* ---------- layout ---------- */
-    .page {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 62rem;
-      margin: 0 auto;
-      padding: clamp(1.25rem, 4vw, 3rem) clamp(1rem, 4vw, 2rem) 3rem;
-      display: flex;
-      flex-direction: column;
-      gap: clamp(1.5rem, 4vw, 2.5rem);
-    }
+.sparkles {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
 
-    .masthead { text-align: center; }
+.sparkle {
+  position: absolute;
+  bottom: -10vh;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, #fff 0%, var(--blush-deep) 70%);
+  box-shadow: 0 0 10px rgba(233,183,191,0.9);
+  opacity: 0;
+  animation: float-up 18s linear infinite;
+  will-change: transform, opacity;
+}
 
-    .eyebrow {
-      margin: 0 0 0.5rem;
-      font-size: 0.8rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--rose);
-    }
+.sparkle:nth-child(1) { left:5%; width:7px; height:7px; animation-duration:17s; }
+.sparkle:nth-child(2) { left:15%; width:11px; height:11px; animation-duration:21s; animation-delay:2.5s; }
+.sparkle:nth-child(3) { left:26%; width:6px; height:6px; animation-duration:15s; animation-delay:5s; }
+.sparkle:nth-child(4) { left:37%; width:9px; height:9px; animation-duration:19s; animation-delay:1.2s; }
+.sparkle:nth-child(5) { left:48%; width:12px; height:12px; animation-duration:23s; animation-delay:7s; }
+.sparkle:nth-child(6) { left:58%; width:7px; height:7px; animation-duration:16s; animation-delay:3.4s; }
+.sparkle:nth-child(7) { left:68%; width:10px; height:10px; animation-duration:20s; animation-delay:9s; }
+.sparkle:nth-child(8) { left:78%; width:6px; height:6px; animation-duration:14s; animation-delay:6.2s; }
+.sparkle:nth-child(9) { left:87%; width:9px; height:9px; animation-duration:22s; animation-delay:4.1s; }
+.sparkle:nth-child(10) { left:94%; width:8px; height:8px; animation-duration:18s; animation-delay:11s; }
+.sparkle:nth-child(11) { left:31%; width:5px; height:5px; animation-duration:24s; animation-delay:13s; }
+.sparkle:nth-child(12) { left:72%; width:5px; height:5px; animation-duration:25s; animation-delay:15s; }
 
-    h1 {
-      margin: 0;
-      font-size: clamp(1.85rem, 1.2rem + 3.2vw, 3rem);
-      line-height: 1.2;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
+@keyframes float-up {
+  0% { transform:translate3d(0,0,0) scale(.5); opacity:0; }
+  8% { opacity:.85; }
+  50% { transform:translate3d(22px,-58vh,0) scale(1); }
+  85% { opacity:.45; }
+  100% { transform:translate3d(-18px,-118vh,0) scale(.6); opacity:0; }
+}
 
-    .lede {
-      margin: 0.9rem auto 0;
-      max-width: 34rem;
-      color: var(--ink-soft);
-    }
+/* Layout */
 
-    /* ---------- envelope ---------- */
-    .envelope-stage {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1.5rem;
-    }
+.page {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: clamp(1.25rem,4vw,3rem) clamp(1rem,4vw,2rem) 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.5rem,4vw,2.5rem);
+}
 
-    .envelope {
-      position: relative;
-      width: min(26rem, 88vw);
-      aspect-ratio: 3 / 2;
-      perspective: 1400px;
-      filter: drop-shadow(0 20px 34px var(--shadow));
-    }
+.masthead { text-align:center; }
 
-    .envelope__flap {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 58%;
-      background: linear-gradient(180deg, #ffffff 0%, var(--blush-deep) 100%);
-      clip-path: polygon(0 0, 50% 100%, 100% 0);
-      transform-origin: top center;
-      transform: rotateX(0deg);
-      transition: transform 1.1s var(--ease);
-      z-index: 4;
-    }
+.eyebrow {
+  margin: 0 0 .5rem;
+  font-size: .8rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--rose);
+}
 
-    .is-open .envelope__flap { transform: rotateX(178deg); }
+h1 {
+  margin: 0;
+  font-size: clamp(1.85rem,1.2rem + 3.2vw,3rem);
+  line-height: 1.2;
+  font-weight: 700;
+}
 
-    .envelope__body {
-      position: absolute;
-      inset: 0;
-      border-radius: 14px;
-      background: linear-gradient(160deg, #ffffff 0%, var(--blush) 100%);
-      overflow: hidden;
-      z-index: 3;
-    }
+.lede {
+  margin: .9rem auto 0;
+  max-width: 34rem;
+  color: var(--ink-soft);
+}
 
-    .envelope__body::before,
-    .envelope__body::after {
-      content: "";
-      position: absolute;
-      bottom: 0;
-      width: 52%;
-      height: 82%;
-      background: linear-gradient(150deg, #fdf3f5 0%, #f2ccd4 100%);
-    }
+/* Envelope */
 
-    .envelope__body::before { left: 0; clip-path: polygon(0 0, 100% 100%, 0 100%); }
-    .envelope__body::after { right: 0; clip-path: polygon(100% 0, 0 100%, 100% 100%); }
+.envelope-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
 
-    .envelope__seal {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 3rem;
-      height: 3rem;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font-size: 1.25rem;
-      color: #fff;
-      background: radial-gradient(circle at 32% 28%, #f0a3b0 0%, var(--rose-deep) 85%);
-      box-shadow: 0 6px 16px var(--shadow);
-      z-index: 5;
-      transition: opacity 0.4s var(--ease), transform 0.5s var(--ease);
-    }
+.envelope {
+  position: relative;
+  width: min(26rem,88vw);
+  aspect-ratio: 3 / 2;
+  perspective: 1400px;
+  filter: drop-shadow(0 20px 34px var(--shadow));
+}
 
-    .is-open .envelope__seal {
-      opacity: 0;
-      transform: translate(-50%, -50%) scale(0.5);
-    }
+.envelope__flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 58%;
+  background: linear-gradient(180deg,#fff 0%,var(--blush-deep) 100%);
+  clip-path: polygon(0 0,50% 100%,100% 0);
+  transform-origin: top center;
+  transform: rotateX(0deg);
+  transition: transform 1.1s var(--ease);
+  z-index: 4;
+}
 
-    .envelope__hint {
-      margin: 0;
-      font-size: 0.95rem;
-      color: var(--ink-soft);
-      text-align: center;
-    }
+.is-open .envelope__flap {
+  transform: rotateX(178deg);
+}
 
-    /* ---------- buttons ---------- */
-    .btn {
-      appearance: none;
-      border: 0;
-      cursor: pointer;
-      font: inherit;
-      font-weight: 600;
-      padding: 0.85rem 1.6rem;
-      border-radius: 999px;
-      background: linear-gradient(135deg, var(--rose) 0%, var(--rose-deep) 100%);
-      color: #fff;
-      box-shadow: 0 12px 24px var(--shadow);
-      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), filter 0.25s var(--ease);
-    }
+.envelope__body {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  background: linear-gradient(160deg,#fff 0%,var(--blush) 100%);
+  overflow: hidden;
+  z-index: 3;
+}
 
-    .btn:hover { transform: translateY(-2px); filter: brightness(1.05); }
-    .btn:active { transform: translateY(0); }
+.envelope__body::before,
+.envelope__body::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 52%;
+  height: 82%;
+  background: linear-gradient(150deg,#fdf3f5 0%,#f2ccd4 100%);
+}
 
-    /* ---------- the note ---------- */
-    .note {
-      position: relative;
-      background: linear-gradient(180deg, #fffdfb 0%, #fff6f3 100%);
-      border: 1px solid rgba(184, 95, 114, 0.18);
-      border-radius: var(--radius);
-      box-shadow: 0 22px 48px var(--shadow);
-      padding: clamp(1.25rem, 4.5vw, 2.5rem);
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(28px) scale(0.98);
-      transition:
-        opacity 0.7s var(--ease) 0.5s,
-        transform 0.7s var(--ease) 0.5s,
-        visibility 0s linear 1.2s;
-    }
+.envelope__body::before {
+  left: 0;
+  clip-path: polygon(0 0,100% 100%,0 100%);
+}
 
-    .is-open .note {
-      opacity: 1;
-      visibility: visible;
-      transform: none;
-      transition:
-        opacity 0.9s var(--ease) 0.7s,
-        transform 0.9s var(--ease) 0.7s,
-        visibility 0s linear 0s;
-    }
+.envelope__body::after {
+  right: 0;
+  clip-path: polygon(100% 0,0 100%,100% 100%);
+}
 
-    .note::before {
-      content: "";
-      position: absolute;
-      inset: 0.6rem;
-      border: 1px dashed rgba(184, 95, 114, 0.28);
-      border-radius: calc(var(--radius) - 6px);
-      pointer-events: none;
-    }
+.envelope__seal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+  color: white;
+  background: radial-gradient(circle at 32% 28%,#f0a3b0 0%,var(--rose-deep) 85%);
+  box-shadow: 0 6px 16px var(--shadow);
+  z-index: 5;
+  transition: opacity .4s var(--ease),transform .5s var(--ease);
+}
 
-    .note h2 {
-      margin: 0 0 1rem;
-      font-size: clamp(1.2rem, 1rem + 1vw, 1.6rem);
-      color: var(--rose-deep);
-    }
+.is-open .envelope__seal {
+  opacity: 0;
+  transform: translate(-50%,-50%) scale(.5);
+}
 
-    .note p { margin: 0 0 1.05rem; }
+.envelope__hint {
+  margin: 0;
+  font-size: .95rem;
+  color: var(--ink-soft);
+  text-align: center;
+}
 
-    .signoff {
-      margin-top: 1.6rem;
-      text-align: right;
-      font-style: italic;
-      color: var(--rose-deep);
-    }
+/* Button */
 
-    .ps {
-      margin-top: 1.4rem;
-      padding-top: 1.2rem;
-      border-top: 1px solid rgba(184, 95, 114, 0.2);
-      font-size: 0.97em;
-      color: var(--ink-soft);
-    }
+.btn {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  padding: .85rem 1.6rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg,var(--rose) 0%,var(--rose-deep) 100%);
+  color: white;
+  box-shadow: 0 12px 24px var(--shadow);
+  transition: transform .25s var(--ease),box-shadow .25s var(--ease),filter .25s var(--ease);
+}
 
-    /* ---------- contact ---------- */
-    .contact {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.9rem;
-      justify-content: center;
-      margin-top: 1.6rem;
-    }
+.btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+}
 
-    .contact a {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      min-height: 44px;
-      padding: 0.7rem 1.3rem;
-      border-radius: 999px;
-      background: #fff;
-      border: 1px solid rgba(184, 95, 114, 0.25);
-      color: var(--rose-deep);
-      font-weight: 600;
-      text-decoration: none;
-      box-shadow: 0 10px 20px rgba(143, 63, 82, 0.12);
-      transition: transform 0.25s var(--ease), background 0.25s var(--ease), color 0.25s var(--ease);
-    }
+.btn:active { transform: translateY(0); }
 
-    .contact a:hover {
-      background: var(--blush);
-      color: var(--rose-deep);
-      transform: translateY(-2px);
-    }
+/* Note */
 
-    .foot {
-      margin-top: auto;
-      text-align: center;
-      font-size: 0.85rem;
-      color: var(--ink-soft);
-    }
+.note {
+  position: relative;
+  background: linear-gradient(180deg,#fffdfb 0%,#fff6f3 100%);
+  border: 1px solid rgba(184,95,114,.18);
+  border-radius: var(--radius);
+  box-shadow: 0 22px 48px var(--shadow);
+  padding: clamp(1.25rem,4.5vw,2.5rem);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(28px) scale(.98);
+  transition:
+    opacity .7s var(--ease) .5s,
+    transform .7s var(--ease) .5s,
+    visibility 0s linear 1.2s;
+}
 
-    .visually-hidden {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      margin: -1px;
-      padding: 0;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
-      clip-path: inset(50%);
-      white-space: nowrap;
-      border: 0;
-    }
+.is-open .note {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity .9s var(--ease) .7s,
+    transform .9s var(--ease) .7s,
+    visibility 0s linear 0s;
+}
 
-    /* ---------- small screens ---------- */
-    @media (max-width: 30rem) {
-      .envelope { aspect-ratio: 4 / 3; }
-      .note { border-radius: 14px; }
-      .contact a { width: 100%; justify-content: center; }
-    }
+.note::before {
+  content: "";
+  position: absolute;
+  inset: .6rem;
+  border: 1px dashed rgba(184,95,114,.28);
+  border-radius: calc(var(--radius) - 6px);
+  pointer-events: none;
+}
 
-    /* ---------- reduced motion ---------- */
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.001ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.001ms !important;
-        transition-delay: 0s !important;
-        scroll-behavior: auto !important;
-      }
-      .sparkle { opacity: 0.45; bottom: auto; top: 12%; }
-      .sparkle:nth-child(even) { top: 72%; }
-    }
+.note h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.2rem,1rem + 1vw,1.6rem);
+  color: var(--rose-deep);
+}
 
-    /* ---------- print ---------- */
-    @media print {
-      .sparkles, .envelope-stage, .skip-link { display: none; }
-      body { background: #fff; }
-      .note { opacity: 1; visibility: visible; transform: none; box-shadow: none; }
-    }
-  </style>
+.note p { margin: 0 0 1.05rem; }
+
+.signoff {
+  margin-top: 1.6rem;
+  text-align: right;
+  font-style: italic;
+  color: var(--rose-deep);
+}
+
+.ps {
+  margin-top: 1.4rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid rgba(184,95,114,.2);
+  font-size: .97em;
+  color: var(--ink-soft);
+}
+
+/* Contact */
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .9rem;
+  justify-content: center;
+  margin-top: 1.6rem;
+}
+
+.contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 44px;
+  padding: .7rem 1.3rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid rgba(184,95,114,.25);
+  color: var(--rose-deep);
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 10px 20px rgba(143,63,82,.12);
+  transition: transform .25s var(--ease),background .25s var(--ease),color .25s var(--ease);
+}
+
+.contact a:hover {
+  background: var(--blush);
+  color: var(--rose-deep);
+  transform: translateY(-2px);
+}
+
+.foot {
+  margin-top: auto;
+  text-align: center;
+  font-size: .85rem;
+  color: var(--ink-soft);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Small screens */
+
+@media (max-width:30rem) {
+  .envelope { aspect-ratio:4 / 3; }
+  .note { border-radius:14px; }
+  .contact a { width:100%; justify-content:center; }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+    transition-delay:0s !important;
+    scroll-behavior:auto !important;
+  }
+  .sparkle { opacity:.45; bottom:auto; top:12%; }
+  .sparkle:nth-child(even) { top:72%; }
+}
+
+/* Print */
+
+@media print {
+  .sparkles,.envelope-stage,.skip-link { display:none; }
+  body { background:#fff; }
+  .note { opacity:1; visibility:visible; transform:none; box-shadow:none; }
+}
+</style>
 </head>
-<body>
-  <a class="skip-link" href="#note">Skip to the note</a>
 
-  <div class="sparkles" aria-hidden="true">
-    <span class="sparkle"></span>
-    <span class="sparkle"></span>
-    <span class="sparkle"></span>
-    <span class="sparkle"></span>
-    <span class="sparkle"></span>
-    <span class="sparkle"></span>
-    <span class="sparkle"></span>
-    <span class="sparkle"></span>
-    <span class="sparkle"></span>
-    <span class="sparkle"></span>
-    <span class="sparkle"></span>
-    <span class="sparkle"></span>
+<body>
+
+<a class="skip-link" href="#note">Skip to the note</a>
+
+<div class="sparkles" aria-hidden="true">
+  <span class="sparkle"></span>
+  <span class="sparkle"></span>
+  <span class="sparkle"></span>
+  <span class="sparkle"></span>
+  <span class="sparkle"></span>
+  <span class="sparkle"></span>
+  <span class="sparkle"></span>
+  <span class="sparkle"></span>
+  <span class="sparkle"></span>
+  <span class="sparkle"></span>
+  <span class="sparkle"></span>
+  <span class="sparkle"></span>
+</div>
+
+<main class="page">
+
+<header class="masthead">
+  <p class="eyebrow">Old school, on purpose</p>
+  <h1>A Little Note ♡</h1>
+  <p class="lede">
+    A handwritten note and a chocolate, delivered the slow way. Open it whenever
+    you feel like it - there is no rush and no pressure.
+  </p>
+</header>
+
+<section class="envelope-stage" aria-label="Envelope">
+
+  <div class="envelope" id="envelope">
+    <div class="envelope__body"></div>
+    <div class="envelope__flap" aria-hidden="true"></div>
+    <div class="envelope__seal" aria-hidden="true">&#9825;</div>
   </div>
 
-  <main class="page">
-    <header class="masthead">
-      <p class="eyebrow">Old school, on purpose</p>
-      <h1>A Little Note ♡</h1>
-      <p class="lede">
-        A handwritten note and a chocolate, delivered the slow way. Open it whenever
-        you feel like it - there is no rush and no pressure.
-      </p>
-    </header>
+  <p class="envelope__hint" id="envelope-hint">
+    The envelope is closed. Open it when you are ready.
+  </p>
 
-    <section class="envelope-stage" aria-label="Envelope">
-      <div class="envelope" id="envelope">
-        <div class="envelope__body"></div>
-        <div class="envelope__flap" aria-hidden="true"></div>
-        <div class="envelope__seal" aria-hidden="true">&#9825;</div>
-      </div>
+  <!-- Single button opens letter AND starts song -->
+  <button
+    type="button"
+    class="btn"
+    id="envelope-toggle"
+    aria-expanded="false"
+    aria-controls="note">
+    Come a Little Closer ♡
+  </button>
 
-      <p class="envelope__hint" id="envelope-hint">The envelope is closed. Open it when you are ready.</p>
+</section>
 
-      <button type="button" class="btn" id="envelope-toggle"
-              aria-expanded="false" aria-controls="note">Open the envelope</button>
-    </section>
+<section class="note" id="note" tabindex="-1" aria-labelledby="note-title">
 
-    <section class="note" id="note" tabindex="-1" aria-labelledby="note-title">
-      <h2 id="note-title">A Little Introduction</h2>
+<h2 id="note-title">A Little Introduction</h2>
 
-      <div class="letter">
-        <p>Hey, It's Himanshu!</p>
-        <p>How are you?</p>
-        <p>Okay, so I've been thinking about how to start this, and honestly, I'm probably better at writing this letter than making the first move in person. So, here we go!</p>
-        <p>A little introduction first. I'm Himanshu, 22. I used to be a student of this very hostel and stayed here until my second year. Currently, I'm working, earning a little, spending a little, and pretending I've got life figured out.</p>
-        <p>Now, let's get to the reason you're reading this!</p>
-        <p>Remember the hostel function? The one where the Panthi dance was happening?</p>
-        <p>Well, that's where I first noticed you. And honestly, you looked really cute that day.</p>
-        <p>I don't know what to call it—attraction, curiosity, or maybe my eyes just decided to have a favourite person that evening.</p>
-        <p>Because after that first glimpse, I somehow kept looking around for you throughout the function. Don't worry, I'm not claiming to be a detective… just a slightly curious guy!</p>
-        <p>We haven't met or spoken before, but that little moment made me curious to know you better. And I thought, why not take a small chance instead of wondering "what if?"</p>
-        <p>Here's where things get a little filmy!</p>
-        <p>I don't have your number, and I don't know anyone from your hostel who could help me connect with you.</p>
-        <p>So, after considering all the highly advanced communication technologies available in 2026, I chose… a handwritten letter.</p>
-        <p>A little chocolate, a little courage, and hopefully a little smile on your face!</p>
-        <p>So, if you're even a tiny bit curious about me too, here's where you can find me:</p>
-        <p>Call / WhatsApp: <a href="https://wa.me/919302555914" target="_blank" rel="noopener noreferrer">9302555914</a></p>
-        <p>Instagram: <a href="https://www.instagram.com/h1m.vanta?knvt=M3A2cGdlbzg0aWFm" target="_blank" rel="noopener noreferrer">@h1m.vanta</a></p>
-        <p>And I've got a small proposal (don't worry, no paperwork involved).</p>
-        <p>How about a Sunday outing? Maybe some good food, random conversations, a few laughs, and a chance to know each other better.</p>
-        <p>Nothing fancy, no expectations. Just two people spending a little time together. I'd genuinely love that!</p>
-        <p>And finally…</p>
-        <p>I know this letter might be a little unexpected, but sometimes the nicest things begin with a little courage and a slightly crazy idea.</p>
-        <p>No pressure, no awkwardness. If you'd like to talk, I'd be happy to hear from you.</p>
-        <p class="signoff">With a little courage,<br>Himanshu</p>
-        <p class="ps">P.S. If your answer is NO, you can throw this letter away. No hard feelings, promise!</p>
-        <p class="ps">But please, spare the chocolate. It has done absolutely nothing wrong.</p>
-        <p class="ps">P.P.S. And if you're still confused, let the chocolate get a YES first. Maybe it'll convince you better than I can!</p>
-      </div>
+<div class="letter">
 
-      <div class="contact">
-        <a href="https://www.instagram.com/h1m.vanta?knvt=M3A2cGdlbzg0aWFm" target="_blank" rel="noopener noreferrer">
-          Instagram <span class="visually-hidden">(opens in a new tab)</span>
-        </a>
-        <a href="https://wa.me/919302555914" target="_blank" rel="noopener noreferrer">
-          WhatsApp <span class="visually-hidden">(opens in a new tab)</span>
-        </a>
-      </div>
-    </section>
+<p>Hey, It's Himanshu!</p>
+<p>How are you?</p>
 
-    <footer class="foot">
-      <p>Made with a little courage. Motion is reduced automatically if your device prefers it.</p>
-    </footer>
-  </main>
+<p>Okay, so I've been thinking about how to start this, and honestly, I'm probably better at writing this letter than making the first move in person. So, here we go!</p>
 
-  <script>
-    (function () {
-      var toggle = document.getElementById('envelope-toggle');
-      var envelope = document.getElementById('envelope');
-      var hint = document.getElementById('envelope-hint');
-      var note = document.getElementById('note');
-      if (!toggle || !envelope || !hint || !note) { return; }
+<p>A little introduction first. I'm Himanshu, 22. I used to be a student of this very hostel and stayed here until my second year. Currently, I'm working, earning a little, spending a little, and pretending I've got life figured out.</p>
 
-      function setOpen(isOpen) {
-        document.body.classList.toggle('is-open', isOpen);
-        envelope.classList.toggle('is-open', isOpen);
-        toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-        toggle.textContent = isOpen ? 'Close the envelope' : 'Open the envelope';
-        hint.textContent = isOpen
-          ? 'The note is open. Take your time reading it.'
-          : 'The envelope is closed. Open it when you are ready.';
-        note.setAttribute('tabindex', isOpen ? '0' : '-1');
-      }
+<p>Now, let's get to the reason you're reading this!</p>
 
-      toggle.addEventListener('click', function () {
-        setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+<p>Remember the hostel function? The one where the Panthi dance was happening?</p>
+
+<p>Well, that's where I first noticed you. And honestly, you looked really cute that day.</p>
+
+<p>I don't know what to call it—attraction, curiosity, or maybe my eyes just decided to have a favourite person that evening.</p>
+
+<p>Because after that first glimpse, I somehow kept looking around for you throughout the function. Don't worry, I'm not claiming to be a detective… just a slightly curious guy!</p>
+
+<p>We haven't met or spoken before, but that little moment made me curious to know you better. And I thought, why not take a small chance instead of wondering "what if?"</p>
+
+<p>Here's where things get a little filmy!</p>
+
+<p>I don't have your number, and I don't know anyone from your hostel who could help me connect with you.</p>
+
+<p>So, after considering all the highly advanced communication technologies available in 2026, I chose… a handwritten letter.</p>
+
+<p>A little chocolate, a little courage, and hopefully a little smile on your face!</p>
+
+<p>So, if you're even a tiny bit curious about me too, here's where you can find me:</p>
+
+<p>Call / WhatsApp:
+<a href="https://wa.me/919302555914" target="_blank" rel="noopener noreferrer">9302555914</a>
+</p>
+
+<p>Instagram:
+<a href="https://www.instagram.com/h1m.vanta?knvt=M3A2cGdlbzg0aWFm" target="_blank" rel="noopener noreferrer">@h1m.vanta</a>
+</p>
+
+<p>And I've got a small proposal (don't worry, no paperwork involved).</p>
+
+<p>How about a Sunday outing? Maybe some good food, random conversations, a few laughs, and a chance to know each other better.</p>
+
+<p>Nothing fancy, no expectations. Just two people spending a little time together. I'd genuinely love that!</p>
+
+<p>And finally…</p>
+
+<p>I know this letter might be a little unexpected, but sometimes the nicest things begin with a little courage and a slightly crazy idea.</p>
+
+<p>No pressure, no awkwardness. If you'd like to talk, I'd be happy to hear from you.</p>
+
+<p class="signoff">
+With a little courage,<br>
+Himanshu
+</p>
+
+<p class="ps">
+P.S. If your answer is NO, you can throw this letter away. No hard feelings, promise!
+</p>
+
+<p class="ps">
+But please, spare the chocolate. It has done absolutely nothing wrong.
+</p>
+
+<p class="ps">
+P.P.S. And if you're still confused, let the chocolate get a YES first. Maybe it'll convince you better than I can!
+</p>
+
+</div>
+
+<div class="contact">
+
+<a href="https://www.instagram.com/h1m.vanta?knvt=M3A2cGdlbzg0aWFm"
+target="_blank" rel="noopener noreferrer">
+Instagram
+<span class="visually-hidden">(opens in a new tab)</span>
+</a>
+
+<a href="https://wa.me/919302555914"
+target="_blank" rel="noopener noreferrer">
+WhatsApp
+<span class="visually-hidden">(opens in a new tab)</span>
+</a>
+
+</div>
+
+</section>
+
+<footer class="foot">
+<p>Made with a little courage. Motion is reduced automatically if your device prefers it.</p>
+</footer>
+
+</main>
+
+<!-- Song file must be in the same folder as index.html -->
+<audio id="our-song" preload="auto">
+  <source src="yung_kai_-_blue__official_music_video_(128k).mp3" type="audio/mpeg">
+</audio>
+
+<script>
+(function () {
+
+  var toggle = document.getElementById('envelope-toggle');
+  var envelope = document.getElementById('envelope');
+  var hint = document.getElementById('envelope-hint');
+  var note = document.getElementById('note');
+  var song = document.getElementById('our-song');
+
+  if (!toggle || !envelope || !hint || !note || !song) return;
+
+  function setOpen(isOpen) {
+
+    document.body.classList.toggle('is-open', isOpen);
+    envelope.classList.toggle('is-open', isOpen);
+
+    toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+
+    toggle.textContent = isOpen
+      ? 'Close the envelope'
+      : 'Come a Little Closer ♡';
+
+    hint.textContent = isOpen
+      ? 'The note is open. Take your time reading it.'
+      : 'The envelope is closed. Open it when you are ready.';
+
+    note.setAttribute('tabindex', isOpen ? '0' : '-1');
+  }
+
+  toggle.addEventListener('click', function () {
+
+    var isOpen = toggle.getAttribute('aria-expanded') !== 'true';
+
+    setOpen(isOpen);
+
+    if (isOpen) {
+
+      // Play song immediately on the same user tap
+      song.play().catch(function (error) {
+        console.log('Audio could not start:', error);
       });
-    }());
-  </script>
+
+      // Bring the revealed letter into view
+      setTimeout(function () {
+        note.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }, 850);
+
+    } else {
+
+      // Pause music when envelope is closed
+      song.pause();
+
+    }
+
+  });
+
+}());
+</script>
+
 </body>
 </html>
